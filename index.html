@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Revenue Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <script type="importmap">
+        {
+            "imports": {
+                "marked": "https://cdn.jsdelivr.net/npm/marked/marked.min.js"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="AI Revenue Generator Logo" class="logo">
+            </div>
+            <h1>AI Revenue Generator</h1>
+            <p>Create and manage AI-generated content for passive income</p>
+        </header>
+
+        <div class="main-dashboard">
+            <div class="sidebar">
+                <h2>Workflows</h2>
+                <ul class="workflow-list">
+                    <li data-workflow="stock-photos" class="active">Stock Photos</li>
+                    <li data-workflow="article-writing">Article Writing</li>
+                    <li data-workflow="social-media">Social Media Content</li>
+                </ul>
+
+                <div class="stats-panel">
+                    <h2>Stats</h2>
+                    <div class="stat-item">
+                        <span class="stat-label">Generated:</span>
+                        <span class="stat-value" id="total-generated">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Uploaded:</span>
+                        <span class="stat-value" id="total-uploaded">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Est. Revenue:</span>
+                        <span class="stat-value" id="est-revenue">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div id="workflow-stock-photos" class="workflow-panel active">
+                    <h2>Stock Photo Generator</h2>
+                    <div class="form-group">
+                        <label for="photo-prompt">Image Description:</label>
+                        <textarea id="photo-prompt" placeholder="Describe the stock photo you want to generate..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="photo-style">Style:</label>
+                        <select id="photo-style">
+                            <option value="realistic">Realistic</option>
+                            <option value="artistic">Artistic</option>
+                            <option value="minimal">Minimalist</option>
+                            <option value="corporate">Corporate</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="photo-tags">Tags (comma separated):</label>
+                        <input type="text" id="photo-tags" placeholder="business, office, professional, modern">
+                    </div>
+                    <button id="generate-photo" class="primary-button">Generate Stock Photo</button>
+                    
+                    <div class="result-container">
+                        <h3>Generated Image</h3>
+                        <div id="photo-result" class="result-display">
+                            <p class="placeholder-text">Your generated image will appear here</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="save-photo" class="secondary-button" disabled>Save to Library</button>
+                            <button id="download-photo" class="secondary-button" disabled>Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="workflow-article-writing" class="workflow-panel">
+                    <h2>Article Generator</h2>
+                    <div class="form-group">
+                        <label for="article-topic">Topic:</label>
+                        <input type="text" id="article-topic" placeholder="Enter the main topic of your article">
+                    </div>
+                    <div class="form-group">
+                        <label for="article-keywords">Keywords (comma separated):</label>
+                        <input type="text" id="article-keywords" placeholder="investment, finance, stocks, beginners">
+                    </div>
+                    <div class="form-group">
+                        <label for="article-length">Length:</label>
+                        <select id="article-length">
+                            <option value="short">Short (~500 words)</option>
+                            <option value="medium">Medium (~1000 words)</option>
+                            <option value="long">Long (~1500 words)</option>
+                        </select>
+                    </div>
+                    <button id="generate-article" class="primary-button">Generate Article</button>
+                    
+                    <div class="result-container">
+                        <h3>Generated Article</h3>
+                        <div id="article-result" class="result-display">
+                            <p class="placeholder-text">Your generated article will appear here</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="save-article" class="secondary-button" disabled>Save to Library</button>
+                            <button id="download-article" class="secondary-button" disabled>Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="workflow-social-media" class="workflow-panel">
+                    <h2>Social Media Content Generator</h2>
+                    <div class="form-group">
+                        <label for="social-platform">Platform:</label>
+                        <select id="social-platform">
+                            <option value="instagram">Instagram</option>
+                            <option value="twitter">Twitter</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="facebook">Facebook</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="social-topic">Content Topic:</label>
+                        <input type="text" id="social-topic" placeholder="Enter the topic for your social media post">
+                    </div>
+                    <div class="form-group">
+                        <label for="social-tone">Tone:</label>
+                        <select id="social-tone">
+                            <option value="professional">Professional</option>
+                            <option value="casual">Casual</option>
+                            <option value="inspirational">Inspirational</option>
+                            <option value="humorous">Humorous</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="include-image">Include Image:</label>
+                        <input type="checkbox" id="include-image" checked>
+                    </div>
+                    <button id="generate-social" class="primary-button">Generate Social Post</button>
+                    
+                    <div class="result-container">
+                        <h3>Generated Social Media Content</h3>
+                        <div id="social-result" class="result-display">
+                            <p class="placeholder-text">Your generated social media content will appear here</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="save-social" class="secondary-button" disabled>Save to Library</button>
+                            <button id="download-social" class="secondary-button" disabled>Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-library">
+            <h2>Content Library</h2>
+            <div class="library-tabs">
+                <button class="library-tab active" data-tab="images">Images</button>
+                <button class="library-tab" data-tab="articles">Articles</button>
+                <button class="library-tab" data-tab="social">Social Media</button>
+            </div>
+            <div class="library-content" id="library-images">
+                <p class="empty-library-message">No saved images yet. Generate and save some stock photos!</p>
+            </div>
+            <div class="library-content hidden" id="library-articles">
+                <p class="empty-library-message">No saved articles yet. Generate and save some articles!</p>
+            </div>
+            <div class="library-content hidden" id="library-social">
+                <p class="empty-library-message">No saved social media posts yet. Generate and save some content!</p>
+            </div>
+        </div>
+        
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>AI Revenue Generator - Create content that generates passive income</p>
+                <p class="disclaimer">Content created with this tool is for demonstration purposes. Always review and verify before commercial use.</p>
+                <p class="copyright"> 2023 AI Revenue Generator</p>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
